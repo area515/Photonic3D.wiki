@@ -1,4 +1,4 @@
-#Welcome to the Creation-Workshop-Host wiki!
+#Welcome to the wiki!
 
 This is a work in progress, please be patient.  Thanks!!  
   
