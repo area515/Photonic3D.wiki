@@ -45,14 +45,16 @@ Add the following lines to the file
     Exec=Exec=/home/pi/cwh/start.sh   
 
 #Install the application
-Run the following commands
-    
+Go home
+    cd ~
+Run the script (or commands in the script) found at:  
+[networkInstall.sh](https://github.com/area515/Creation-Workshop-Host/blob/master/host/networkinstall.sh)
 
 #Reboot
     sudo reboot
 
 #Enjoy
-Hizzah!!!  Open your browser and navigate to the following  
+Hizzah!!!  Open your browser, use the IP of your raspberry pi as "yourpi", and navigate to the following  
     http://yourpi:9091/index.html
 
 Done
