@@ -2,9 +2,11 @@
 #Summary
 This document contains the instructions to setup the host software on a raspberry pi running a new image of raspian wheezy.
 
-+Install RXTX and xserver utils
-+Disable sleep/screensaver  
-+Setup application to start on boot
+* Install RXTX and xserver utils
+* Disable sleep/screensaver  
+* Setup application to start on boot
+* Install application
+* Reboot
 
 Future
 In an effort to make things as simple as possible, eventually we'll make an image.  After finalizing the manual steps needed to make the host work on a raspberry pi, we would like to find a way to create a raspian wheezy image with this software preinstalled.
