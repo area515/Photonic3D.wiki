@@ -59,7 +59,7 @@ Run the script (or commands in the script) found at:
 
 [networkInstall.sh](https://github.com/area515/Creation-Workshop-Host/blob/master/host/networkinstall.sh)
 
-
+    #!/bin/bash
     rm -r cwh
     mkdir cwh
     cd cwh
