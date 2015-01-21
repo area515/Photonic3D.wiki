@@ -1,6 +1,7 @@
-__FORCETOC__
+#Summary
+This is the summary
 
-==Disable sleep/screensaver==
+#Disable sleep/screensaver
 Instructions to disable the sleep/screensaver on the pi
 
 ==Setup application to start on boot==
