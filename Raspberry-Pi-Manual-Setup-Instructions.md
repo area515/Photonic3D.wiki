@@ -42,7 +42,7 @@ Enter the following commands
 Add the following lines to the file
     [Desktop Entry]  
     Type=Application 
-    Exec=Exec=/home/pi/start.sh   
+    Exec=Exec=/home/pi/cwh/start.sh   
 
 #Install the application
 Run the following commands
