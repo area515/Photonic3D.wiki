@@ -27,7 +27,7 @@ Add the following lines to the end of the document
     xset -dpms         # disable DPMS (Energy Star) features
     xset s noblank     # don't blank the video device  
 
-Save and exit nano, then enter the following commands
+Save and exit nano by pressing ctrl+x then hit "Y" and then enter and enter again, then enter the following commands
 
     sudo sed -i 's/#xserver-command=X/xserver-command=X -s 0 -dpms'/ /etc/lightdm/lightdm.conf
     sudo sed -i 's/POWERDOWN_TIME=30/POWERDOWN_TIME=0'/ /etc/kbd/config
@@ -47,6 +47,8 @@ Add the following lines to the file :
     [Desktop Entry]  
     Type=Application 
     Exec=Exec=/home/pi/cwh/start.sh   
+
+exit nano by pressing ctrl+x then het "Y" and enter
 
 #Install the application
 Go home
