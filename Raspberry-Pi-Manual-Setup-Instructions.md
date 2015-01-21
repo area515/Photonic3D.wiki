@@ -17,7 +17,7 @@ Add the following lines to the end of the document
     xset -dpms         # disable DPMS (Energy Star) features
     xset s noblank     # don't blank the video device  
 
-Save and exit
+Save and exit nano, then enter the following commands
 
     sudo sed -i 's/#xserver-command=X/xserver-command=X -s 0 -dpms'/ /etc/lightdm/lightdm.conf
     sudo sed -i 's/POWERDOWN_TIME=30/POWERDOWN_TIME=0'/ /etc/kbd/config
