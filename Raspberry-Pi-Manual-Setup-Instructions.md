@@ -7,6 +7,7 @@ This document contains the instructions to setup the host software on a raspberr
 * Setup application to start on boot
 * Install application
 * Reboot
+* Enjoy!!
 
 ##Future  
 In an effort to make things as simple as possible, eventually we'll make an image.  After finalizing the manual steps needed to make the host work on a raspberry pi, we would like to find a way to create a raspian wheezy image with this software preinstalled.
@@ -49,3 +50,9 @@ Run the following commands
 
 #Reboot
     sudo reboot
+
+#Enjoy
+Hizzah!!!  Open your browser and navigate to the following  
+    http://yourpi:9091/index.html
+
+Done
