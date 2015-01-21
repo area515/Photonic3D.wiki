@@ -8,7 +8,7 @@ This document contains the instructions to setup the host software on a raspberr
 * Install application
 * Reboot
 
-Future
+##Future  
 In an effort to make things as simple as possible, eventually we'll make an image.  After finalizing the manual steps needed to make the host work on a raspberry pi, we would like to find a way to create a raspian wheezy image with this software preinstalled.
 
 #Install RXTX and xserver utils
