@@ -57,15 +57,15 @@ Run the script (or commands in the script) found at:
 [networkInstall.sh](https://github.com/area515/Creation-Workshop-Host/blob/master/host/networkinstall.sh)
 
 
-rm -r cwh
-mkdir cwh
-cd cwh
-wget https://github.com/area515/Creation-Workshop-Host/raw/master/host/cwh-0.51.zip
-unzip cwh-0.51.zip
-chmod 777 start.sh
-chmod 777 debug.sh
-chmod 777 browseprinter.sh
-rm cwh-0.51.zip
+    rm -r cwh
+    mkdir cwh
+    cd cwh
+    wget https://github.com/area515/Creation-Workshop-Host/raw/master/host/cwh-0.51.zip
+    unzip cwh-0.51.zip
+    chmod 777 start.sh
+    chmod 777 debug.sh
+    chmod 777 browseprinter.sh
+    rm cwh-0.51.zip
 
 #Reboot
     sudo reboot
