@@ -49,8 +49,11 @@ Add the following lines to the file :
 
 #Install the application
 Go home
+
     cd ~
+
 Run the script (or commands in the script) found at:  
+
 [networkInstall.sh](https://github.com/area515/Creation-Workshop-Host/blob/master/host/networkinstall.sh)
 
 #Reboot
