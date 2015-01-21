@@ -72,6 +72,7 @@ Run the script (or commands in the script) found at:
 
 #Enjoy
 Hizzah!!!  Open your browser, use the IP of your raspberry pi as "yourpi", and navigate to the following  
+    
     http://yourpi:9091/index.html
 
 Done
