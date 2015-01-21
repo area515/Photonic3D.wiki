@@ -17,9 +17,7 @@ Add the following lines to the end of the document
     xset -dpms         # disable DPMS (Energy Star) features
     xset s noblank     # don't blank the video device  
 
-After adding the text, save and exit nano  
-    sudo sed
-
+    sudo sed -i 's/#xserver-command=X/xserver-command=X -s 0 -dpms'/ /etc/lightdm/lightdm.conf
 #Setup application to start on boot
 Instructions to start the Creation-Workshop-Host on boot
 
