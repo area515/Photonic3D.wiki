@@ -2,8 +2,8 @@
 This is the summary
 
 #Install RXTX and xserver utils:
-`sudo apt-get install librxtx-java \n
-sudo apt-get install x11-xserver-utils`
+`sudo apt-get install librxtx-java'  
+'sudo apt-get install x11-xserver-utils`
 #Disable sleep/screensaver
 Instructions to disable the sleep/screensaver on the pi  
   
