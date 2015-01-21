@@ -1,7 +1,8 @@
-#Summary
+__FORCETOC__
+==Summary==
 This is the summary
 
-#Install RXTX and xserver utils:
+==Install RXTX and xserver utils==
 `sudo apt-get install librxtx-java`
 `sudo apt-get install x11-xserver-utils`
 #Disable sleep/screensaver
