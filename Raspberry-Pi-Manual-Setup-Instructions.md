@@ -36,10 +36,13 @@ Save and exit nano, then enter the following commands
 #Setup application to start on boot
 Instructions to start the Creation-Workshop-Host on boot
 Enter the following commands
+
     mkdir ~/.config/autostart
     touch ~/.config/autostart/cwhost.desktop
     nano ~/.config/autostart/cwhost.desktop
-Add the following lines to the file
+
+Add the following lines to the file : 
+
     [Desktop Entry]  
     Type=Application 
     Exec=Exec=/home/pi/cwh/start.sh   
