@@ -59,6 +59,13 @@ Run the script (or commands in the script) found at:
 
 [networkInstall.sh](https://github.com/area515/Creation-Workshop-Host/blob/master/host/networkinstall.sh)
 
+    wget https://github.com/area515/Creation-Workshop-Host/blob/master/host/networkinstall.sh 
+    chmod 777 networkinstall.sh
+    run the script from the GUI (don't know how to start a script for now)
+
+   
+or just use this code
+
     #!/bin/bash
     rm -r cwh
     mkdir cwh
