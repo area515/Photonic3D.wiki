@@ -61,21 +61,7 @@ Run the script (or commands in the script) found at:
 
     wget https://raw.githubusercontent.com/area515/Creation-Workshop-Host/master/host/networkinstall.sh 
     chmod 777 networkinstall.sh
-    run the script from the GUI (don't know how to start a script for now)
-
-   
-or just use this code
-
-    #!/bin/bash
-    rm -r cwh
-    mkdir cwh
-    cd cwh
-    wget https://github.com/area515/Creation-Workshop-Host/raw/master/host/cwh-0.51.zip
-    unzip cwh-0.51.zip
-    chmod 777 start.sh
-    chmod 777 debug.sh
-    chmod 777 browseprinter.sh
-    rm cwh-0.51.zip
+    ./networkinstall.sh
 
 #Reboot
     sudo reboot
