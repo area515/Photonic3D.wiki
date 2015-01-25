@@ -55,9 +55,7 @@ Go home
 
     cd ~
 
-Run the script (or commands in the script) found at:  
-
-[networkInstall.sh](https://github.com/area515/Creation-Workshop-Host/blob/master/host/networkinstall.sh)
+Run the following code : 
 
     wget https://raw.githubusercontent.com/area515/Creation-Workshop-Host/master/host/networkinstall.sh 
     chmod 777 networkinstall.sh
