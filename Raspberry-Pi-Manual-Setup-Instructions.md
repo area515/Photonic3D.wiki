@@ -57,9 +57,9 @@ Go home
 
 Run the following code : 
 
-    wget https://raw.githubusercontent.com/area515/Creation-Workshop-Host/master/host/networkinstall.sh 
-    chmod 777 networkinstall.sh
-    ./networkinstall.sh
+    sudo wget https://raw.githubusercontent.com/area515/Creation-Workshop-Host/master/host/networkinstall.sh 
+    sudo chmod 777 networkinstall.sh
+    sudo ./networkinstall.sh
 
 #Reboot
     sudo reboot
