@@ -50,3 +50,4 @@
 If you are in windows double click this:
 
         browseprinter.bat
+ 
