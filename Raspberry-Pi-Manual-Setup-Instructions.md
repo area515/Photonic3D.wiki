@@ -1,72 +1,44 @@
+# Creation-Workshop-Host
 
-#Summary
-This document contains the instructions to setup the host software on a raspberry pi running a new image of raspian wheezy.  If you have problems with this or better ideas, make it better.
 
-* Install RXTX and xserver utils
-* Disable sleep/screensaver  
-* Setup application to start on boot
-* Install application
-* Reboot
-* Enjoy!!
+## Raspberry Pi Installation
 
-##Future  
-In an effort to make things as simple as possible, eventually we'll make an image.  After finalizing the manual steps needed to make the host work on a raspberry pi, we would like to find a way to create a raspian wheezy image with this software preinstalled.
+Install 2015-02-16-raspbian-wheezy.img onto an SD card. (I use Win32DiskImager) Do NOT use an older version!
+Start your Raspberry Pi and type the following at the command line:
+sudo raspi-config
+Choose and enable the following options from the Raspberry Pi Software Configuration Tool:
+Expand Filesystem
+Enable Camera
+Choose to reboot the Raspberry Pi when you are prompted by the configuration tool.
+After the Raspberry Pi has completed rebooting, execute the following commands at the command line:
+  sudo wget https://github.com/area515/Creation-Workshop-Host/raw/master/host/bin/start.sh
+  sudo chmod 777 start.sh
+  sudo ./start.sh
+Automatically find your printer with the browseprinter client if you don't know the ip address and port of your Raspberry Pi. Or use your favorite browser and try:
+http://[RaspberryPiIp]:9091
+Do you want to install the latest stable build?
 
-#Install RXTX and xserver utils
-    sudo apt-get update
-    sudo apt-get install librxtx-java  
-    sudo apt-get install x11-xserver-utils
-#Disable sleep/screensaver
-Instructions to disable the sleep/screensaver on the pi  
+sudo wget https://github.com/area515/Creation-Workshop-Host/raw/master/host/bin/start.sh
+sudo chmod 777 start.sh
+sudo ./start.sh
+Do you want to install the latest unstable daily development build?
 
-    sudo nano /etc/X11/xinit/xinitrc
+sudo wget https://github.com/WesGilster/Creation-Workshop-Host/raw/master/host/bin/start.sh
+sudo chmod 777 start.sh
+sudo ./start.sh WesGilster
+Do you want to install under Windows?
 
-Add the following lines to the end of the document
+Download the latest version from:
+https://github.com/area515/Creation-Workshop-Host/blob/master/host/cwh-X.XX.zip or
+https://github.com/WesGilster/Creation-Workshop-Host/blob/master/host/cwh-X.XX.zip
+Unzip the zip file into the directory of your choice.
+Double click on start.bat.
+Do you want to use your web browser to automatically navigate to the running printer host without knowing anything about how your network is setup?
 
-    xset s off         # don't activate screensaver
-    xset -dpms         # disable DPMS (Energy Star) features
-    xset s noblank     # don't blank the video device  
+Download the latest version from: https://github.com/area515/Creation-Workshop-Host/blob/master/host/cwhClient-X.XX.zip or https://github.com/WesGilster/Creation-Workshop-Host/blob/master/host/cwhClient-X.XX.zip
+Unzip the zip file into the directory of your choice.
+If you are in Linux run this:
+    sudo browseprinter.sh
+If you are in windows double click this:
 
-Save and exit nano by pressing ctrl+x then hit "Y" and then enter and enter again, then enter the following commands
-
-    sudo sed -i 's/#xserver-command=X/xserver-command=X -s 0 -dpms'/ /etc/lightdm/lightdm.conf
-    sudo sed -i 's/POWERDOWN_TIME=30/POWERDOWN_TIME=0'/ /etc/kbd/config
-    sudo sed -i 's/BLANK_TIME=30/BLANK_TIME=0'/ /etc/kbd/config
-
-#Setup application to start on boot
-Instructions to start the Creation-Workshop-Host on boot
-Enter the following commands
-    
-    mkdir ~/.config
-    mkdir ~/.config/autostart
-    touch ~/.config/autostart/cwhost.desktop
-    nano ~/.config/autostart/cwhost.desktop
-
-Add the following lines to the file : 
-
-    [Desktop Entry]  
-    Type=Application 
-    Exec=Exec=/home/pi/cwh/start.sh   
-
-exit nano by pressing ctrl+x then het "Y" and enter
-
-#Install the application
-Go home
-
-    cd ~
-
-Run the following code : 
-
-    sudo wget https://raw.githubusercontent.com/area515/Creation-Workshop-Host/master/host/networkinstall.sh 
-    sudo chmod 777 networkinstall.sh
-    sudo ./networkinstall.sh
-
-#Reboot
-    sudo reboot
-
-#Enjoy
-Hizzah!!!  Open your browser, use the IP of your raspberry pi as "yourpi", and navigate to the following  
-    
-    http://yourpi:9091/index.html
-
-Done
+    browseprinter.bat
