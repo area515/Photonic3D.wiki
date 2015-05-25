@@ -1,5 +1,6 @@
 # Creation-Workshop-Host
 
+![](https://github.com/area515/Creation-Workshop-Host/blob/master/host/cwh.png?raw=true)
 
 ## Raspberry Pi Installation
 
