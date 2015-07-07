@@ -1,7 +1,16 @@
 # Purpose
-The general idea is that you can use this program to dig deep into the slicing algorithm and determine why a certain aspect of your STL file isn't being sliced properly.
+The general idea is that you can use this program to dig deep into the slicing algorithm and determine why a certain aspect of your STL file isn't being sliced properly. If you don't like how the algorithm slices your model, this program will allow you understand why something doesn't slice perfectly. Once the part of the algorithm is identified, it's usually pretty easy to fix the slicing bug.
 
-# features:  
+# How do I start it?  
+On Linux:  
+`java -cp lib/*:. org.area515.resinprinter.slice.SliceBrowser`  
+
+On Windows:  
+`java -cp lib/*;. org.area515.resinprinter.slice.SliceBrowser`  
+or double click on:  
+`slicebrowser.bat`  
+
+# Features:  
 1. Click on the slice model to show all triangles that intersect that slice printed to sysout.
 2. Click the 'Alpha Colorize' button to view the open/closed loops that were found by the algorithm.
 3. Move the mouse around the model to show the x, y coordinates from the figure.
