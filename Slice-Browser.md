@@ -1,7 +1,13 @@
 The general idea is that you can use this program to dig deep into the slicing algorithm and determine why a certain aspect of your STL file isn't being sliced properly.
 
-Some features:
-1. Click on the 
+# Some features:  
+1. Click on the slice model to show all triangles that intersect that slice printed to sysout.
+2. Click the 'Alpha Colorize' button to view the closed loops that were found by the algorithm.
+3. Move the mouse around the model to show the x, y coordinates from the figure.
+4. Inspect the start(orange) stop(cyan) line segment normals for each intersection.
+5. Debug how different parts of the of algorithm work together through use of the red and green transparencies.
+6. Perform a 'Quick Render' by scrolling the scroll bar up and down to the preferred z slice.
+7. Click the 'Render' button to show the entire slice with the integrated Projector Mask on the print area surface designated by the block outlined rectangle.
+8. Open the closed loops and select multiple triangle intersections to determine how the algorithm found the intersections and which triangles they belong to.
 
 ![](https://github.com/area515/Creation-Workshop-Host/blob/master/host/SliceBrowseDebugLayer.png?raw=true)
-
