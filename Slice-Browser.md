@@ -17,8 +17,9 @@ or double click on:
 2. Click the 'Alpha Colorize' button to create the open/closed loops and are placed in the 'Image Root' tree to the right.
 3. Move the mouse around the model to show the x, y coordinates from the figure.
 4. Inspect the start(orange) stop(cyan) line segment normals for each intersection.
-5. Debug how different parts of the of algorithm work together through use of the red and green transparencies.
+5. Inspect how different parts of the of algorithm work together through use of the red and green transparencies.
 6. Perform a 'Quick Render' by scrolling the scroll bar up and down to the preferred z slice.
 7. Click the 'Render' button to show the entire slice with the integrated Projector Mask on the print area surface designated by the block outlined rectangle.
 8. Select multiple triangle intersections in 'Image Root' tree to determine how the algorithm found the intersections and it will highlight those line segments in the slice model in blue.
-9. Open a new STL file by typing it in the text box below, and click the load button
+9. Open a new STL file by typing it in the text box below, and click the load button.
+10. Click the ['Projector Mask Creator' tab](https://github.com/area515/Creation-Workshop-Host/wiki/Mask-Creator) to create a custom projector mask.
