@@ -1,6 +1,6 @@
-The general idea is that you can use this program to dig deep into the slicing algorithm and determine why a certain aspect of your STL file isn't being sliced properly.
+## The general idea is that you can use this program to dig deep into the slicing algorithm and determine why a certain aspect of your STL file isn't being sliced properly.
 
-# Some features:  
+# features:  
 1. Click on the slice model to show all triangles that intersect that slice printed to sysout.
 2. Click the 'Alpha Colorize' button to view the closed loops that were found by the algorithm.
 3. Move the mouse around the model to show the x, y coordinates from the figure.
