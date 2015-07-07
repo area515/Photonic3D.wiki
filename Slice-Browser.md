@@ -22,4 +22,4 @@ or double click on:
 7. Click the 'Render' button to show the entire slice with the integrated Projector Mask on the print area surface designated by the block outlined rectangle.
 8. Select multiple triangle intersections in 'Image Root' tree to determine how the algorithm found the intersections and it will highlight those line segments in the slice model in blue.
 9. Open a new STL file by typing it in the text box below, and click the load button.
-10. Click the ['Projector Mask Creator' tab](https://github.com/area515/Creation-Workshop-Host/wiki/Mask-Creator) to create a custom projector mask.
+10. Click the ['Projector Mask Creator'](https://github.com/area515/Creation-Workshop-Host/wiki/Mask-Creator) tab to create a custom projector mask.
