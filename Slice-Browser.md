@@ -1,4 +1,5 @@
-## The general idea is that you can use this program to dig deep into the slicing algorithm and determine why a certain aspect of your STL file isn't being sliced properly.
+# Purpose
+The general idea is that you can use this program to dig deep into the slicing algorithm and determine why a certain aspect of your STL file isn't being sliced properly.
 
 # features:  
 1. Click on the slice model to show all triangles that intersect that slice printed to sysout.
