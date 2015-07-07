@@ -1,3 +1,5 @@
+![](https://github.com/area515/Creation-Workshop-Host/blob/master/host/SliceBrowseDebugLayer.png?raw=true)
+
 # Purpose
 The general idea is that you can use this program to dig deep into the slicing algorithm and determine why a certain aspect of your STL file isn't being sliced properly. If you don't like how the algorithm slices your model, this program will allow you understand why something doesn't slice perfectly. Once the part of the algorithm is identified, it's usually pretty easy to fix the slicing bug.
 
@@ -20,4 +22,3 @@ or double click on:
 7. Click the 'Render' button to show the entire slice with the integrated Projector Mask on the print area surface designated by the block outlined rectangle.
 8. Select multiple triangle intersections in the right side loop tree to determine how the algorithm found the intersections and it will highlight those line segments in the slice model in blue.
 
-![](https://github.com/area515/Creation-Workshop-Host/blob/master/host/SliceBrowseDebugLayer.png?raw=true)
