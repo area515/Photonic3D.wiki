@@ -5,4 +5,4 @@
 2. Use the right slider to increase the total size of your bulb mask.
 3. Click and release the mouse button anywhere inside the black rectangle to center bulb.
 4. Click and drag the mouse button inside the black rectangle to adjust the focal point distortion.  
-These above settings are then plugged into a javascript function that is used to render the slice. If anyone is interested I could just as easily output the whole function with the variables already embedded in it.
+_These above settings are then plugged into a javascript function that is used to render the slice. If anyone is interested I could just as easily output the whole function with the variables already embedded in it._
