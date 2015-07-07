@@ -1,7 +1,7 @@
 ![](https://github.com/area515/Creation-Workshop-Host/blob/master/host/SliceBrowseDebugLayer.png?raw=true)
 
 # Purpose
-The general idea is that you can use this program to dig deep into the slicing algorithm and determine why a certain aspect of your STL file isn't being sliced properly. If you don't like how the algorithm slices your model, this program will allow you understand why something doesn't slice perfectly. Once the part of the algorithm is identified, it's usually pretty easy to fix the slicing bug.
+The general idea is that you can use this program to dig deep into the slicing algorithm and determine why a certain aspect of your STL file isn't being sliced properly. If you don't like how the algorithm slices your model, this program will allow you understand why and help change that. Once you've identified the part of the algorithm that is causing the problem, it's usually pretty easy to fix the bug or feature.
 
 # How do I start it?  
 On Linux:  
