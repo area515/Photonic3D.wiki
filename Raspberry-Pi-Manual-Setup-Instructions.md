@@ -19,3 +19,6 @@ sudo raspi-config
 ```
 http://[RaspberryPiIp]:9091
 ```
+
+Optional:
+https://github.com/area515/Creation-Workshop-Host/blob/master/host/install/raspi-config-cwhost.sh
