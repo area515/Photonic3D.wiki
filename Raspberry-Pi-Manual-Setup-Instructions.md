@@ -20,6 +20,5 @@ sudo raspi-config
 http://[RaspberryPiIp]:9091
 ```
 
-### Optional Setup:
-If you are setting up a dedicated wireless print server for your 3D printer, you can also run:
-[raspi-config-cwhost.sh](https://github.com/area515/Creation-Workshop-Host/blob/master/host/install/raspi-config-cwhost.sh)
+- Here is an installation video that describes the entire process from scratch
+https://www.youtube.com/watch?v=ng1Sj2ktWhU
