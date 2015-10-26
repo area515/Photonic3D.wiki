@@ -5,6 +5,7 @@ Raspberry Pi Installation
 ```
 sudo raspi-config
 ```
+- Depending on your projector hardware you may want to remove the `#` from the `#disable_overscan=1` line located in the `/boot/config.txt` file
 - Choose and enable the following options from the Raspberry Pi Software Configuration Tool:
  * Expand Filesystem
  * Enable Camera
