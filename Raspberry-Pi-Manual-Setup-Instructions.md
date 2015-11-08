@@ -11,6 +11,7 @@ sudo raspi-config
 - Choose and enable the following options from the Raspberry Pi Software Configuration Tool:
  * Expand Filesystem
  * Enable Camera
+ * DO NOT choose "Enable Boot to Desktop" (CWH will not be able to detect your displays with this option enabled)
 - Choose to reboot the Raspberry Pi when you are prompted by the configuration tool.
 - After the Raspberry Pi has completed rebooting, execute the following commands at the command line:
 ```
