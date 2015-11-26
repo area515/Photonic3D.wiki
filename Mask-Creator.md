@@ -1,4 +1,4 @@
-![](https://github.com/area515/Creation-Workshop-Host/blob/master/host/SliceBrowseProjectorMask.png?raw=true)
+![](https://github.com/area515/Creation-Workshop-Host/blob/master/host/images/SliceBrowseProjectorMask.png?raw=true)
 
 # Features:
 1. Use the left slider to increase or decrease the degree of blackness you would like to compensate for the bulb brightness as it radiates across the bottom of your build platform (Black rectangle).
