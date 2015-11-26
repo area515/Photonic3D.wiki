@@ -1,1 +1,1 @@
-![](https://github.com/area515/Creation-Workshop-Host/blob/master/host/SliceBrowseRender.png?raw=true)
+![](https://github.com/area515/Creation-Workshop-Host/blob/master/host/images/SliceBrowseRender.png?raw=true)
