@@ -1,6 +1,7 @@
 ![](https://github.com/area515/Creation-Workshop-Host/blob/master/host/images/SliceBrowseShapeDetection.png?raw=true)
 
 Image Descriptions:
+====================
 Top Row:
 Image 1: Image passed through edge detection
 Image 2: Original image
