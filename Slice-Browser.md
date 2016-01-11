@@ -27,4 +27,4 @@ or double click on:
 12. Use the slider bars on the right and left to balance the projector light coverage and intensity
 13. Single click to change the center of the projector bulb.
 14. Click and drag to change the focal point of the projector bulb.
-15. Click the ['Image Detector'](https://github.com/area515/Creation-Workshop-Host/wiki/Mask-Creator) to tune shape detection parameters.
+15. Click the ['Image Detector'](https://github.com/area515/Creation-Workshop-Host/wiki/ImageDetector) to tune shape detection parameters.
