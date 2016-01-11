@@ -16,10 +16,10 @@ _Magenta:_ Circles detected
 _Yellow:_ Lines double clicked in the Shape tree  
 _Green:_ Circles double clicked in the Shape tree  
 _Cyan:_ (must click "detect shapes" after highlighting in tree)  
-* _Image 2:_ Back references describing votes towards the highlighted circles in the shape tree  
-* _Image 3:_ Center point of the highlighted circle as found in hough space  
+> * _Image 2:_ Back references describing votes towards the highlighted circles in the shape tree  
+> * _Image 3:_ Center point of the highlighted circle as found in hough space  
 _Blue:_ (must click "detect shapes" after highlighting in tree)  
-* _Image 2:_ Back references describing votes towards the highlighted lines in the shape tree  
-* _Image 4:_ Theta/r point of the highlighted line as found in hough space  
+> * _Image 2:_ Back references describing votes towards the highlighted lines in the shape tree  
+> * _Image 4:_ Theta/r point of the highlighted line as found in hough space  
 
 
