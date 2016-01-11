@@ -1,1 +1,1 @@
-empty
+![](https://github.com/area515/Creation-Workshop-Host/blob/master/host/images/SliceBrowseShapeDetection.png?raw=true)
