@@ -46,7 +46,63 @@ Within each of the templates, there are a number of parameters you can use:
 * `${ZDir}` - 1/-1 for up/down
 * `${(ZLayerThickness * ZDir)}` - A mathematical computation done between two or more variables. You can use more parenthesis and common math operators like +-/* to perform the computation you need.
 
+Based on this, what do we need for the example lift sequence for the Titan 1? Let's break down each template step by step.
 
+## Header
+The default header is the following:
+```
+G21 ;Set units to be mm
+G91 ;Relative Positioning
+G28 ; Home Printer
+M650 D${ZLiftDist} S${ZLiftRate} P0; CWH Template Preferences
+M17 ;Enable motors
+```
+
+You'll want to look at those commands line by line and see if they are appropriate for your printer.
+
+The Titan 1 has no endstops and thus can't be homed with `G28`, so we'll need to take that out. Instead, users need to use the G92 command to set software zero, and alternate G92 and G1 to nudge the printer down to the point where the build plate is flush against the vat. So we'll either want to put in a `G90` to switch to absolute mode followed by `G1 Z0 F300` to quickly move down to Z=0, or put in nothing and expect the user to go to the right level before printing.
+
+M650 is the macro for integrated peeling. The Titan 1 doesn't have this macro, so we'll need to take it out.
+
+Since I feel somewhat uncomfortable with non-user-initiated moves, I'll settle on the following G-code:
+
+```
+G21 ;Set units to be mm
+G91 ;Relative Positioning
+M17 ;Enable motors
+```
+
+## Z Lift Sequence
+
+The default Z lift sequence template is:
+```
+M651; Do CWH Template Peel Move
+G1 Z${((LayerThickness) * ZDir)}
+```
+
+For the Titan 1, we're going to need to make some significant changes since we need to make a couple of different moves at different speeds. I need to think carefully here, because if I am printing with a 0.1mm layer height and start at Z=0 with a 10mm lift, I need to end up at Z=0.1, higher than where I started by the amount of the layer height.
+
+I'll start conservative and take the layer height lift first and then do a slow lift and fast drop of the full lift distance:
+```
+G1 Z${LayerThickness} F${ZLiftRate} ; lift by layer height
+G1 Z${ZLiftDist} F${ZLiftRate)} ; lift sequence distance and height
+G1 Z-${ZLiftDist} F180 ; lower at fixed 180mm/m speed
+G4 S2 ; Dwell to make CWH wait until sequence is done until proceeding, plus 2 seconds for settling 
+```
+
+Then, using the math expressions that I'm allowed to use inside the parameters, I can optimize this to the following:
+```
+G1 Z${ZLiftDist} F${ZLiftRate)} ; lift sequence distance and height
+G1 Z-${(ZLiftDist - LayerThickness)} F180 ; lower, minus layer thickness, at fixed 180mm/m speed
+G4 S2 ; Dwell to make CWH wait until sequence is done until proceeding, plus 2 seconds for settling 
+```
+
+Make particular note of the `G4 S2` - this is very important. By default movement commands like G0 and G1 are buffered, meaning the firmware will acknowledge the processing of the command before the movement actually occurs. That means that CWH will keep on going and expose the next layer while the motors may still be in the middle of a lift sequence. The `G4` command is unbuffered, and will not acknowledge the command until all buffered moves are processed, plus the delay specified by the `P` or `S` parameters. This ensures that CWH waits until all of the lift moves are done before proceeding to the next layer.
+
+## Footer
+## Shutter
+## Set Z Lift Speed
+## Set Z Lift Distance
 
 ## Slicing Calculators
 
