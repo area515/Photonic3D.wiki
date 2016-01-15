@@ -41,7 +41,7 @@ The G-code templates are:
 
 Within each of the templates, there are a number of macros and variables you can use:
 * `${ZLiftDist}` - The amount you need to lift for this layer, based on the output of the **Z Lift Distance** function in Slicing Calculators. This is typically in millimeters.
-* `${ZLiftRate}` - The speed to perform the lift at, based on the output of the **Lift Speed** function in Slicing Calculators. You should be careful of the units that the function outputs. The `M650 S###` command interprets the S (speed) value as speed in mm/second. The `G1 F###` commands interprets the F (feedrate) value as speed in mm/**minute**. Being off by a factor of 60 will alternatively make your prints take a lifetime to complete or tear them apart. Make sure that the **Life Speed* function's output range is correct when fed to the G-code command you are using.
+* `${ZLiftRate}` - The speed to perform the lift at, based on the output of the **Lift Speed** function in Slicing Calculators. You should be careful of the units that the function outputs. The `M650 S###` command interprets the S (speed) value as speed in mm/second. The `G1 F###` commands interprets the F (feedrate) value as speed in mm/**minute**. Being off by a factor of 60 will alternatively make your prints take a lifetime to complete or tear them apart. Make sure that the **Lift Speed** function's output range is correct when fed to the G-code command you are using.
 * `${ZLayerThickness}` - The **Slice Height** specified under **Ink Configuration**
 * `${ZDir}` - 1/-1 for up/down
 * `${(ZLayerThickness * ZDir)}` - A mathematical computation done between two or more variables. You can use more parenthesis and common math operators like +-/* to perform the computation you need.
