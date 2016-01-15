@@ -60,7 +60,7 @@ M17 ;Enable motors
 
 You'll want to look at those commands line by line and see if they are appropriate for your printer.
 
-The Titan 1 has no endstops and thus can't be homed with `G28`, so we'll need to take that out. Instead, users need to use the G92 command to set software zero, and alternate G92 and G1 to nudge the printer down to the point where the build plate is flush against the vat. So we'll either want to put in a `G90` to switch to absolute mode followed by `G1 Z0 F300` to quickly move down to Z=0, or put in nothing and expect the user to go to the right level before printing.
+My example Titan 1 machine has no endstops and thus can't be homed with `G28`, so we'll need to take that out. Instead, users need to use the G92 command to set software zero, and alternate G92 and G1 to nudge the printer down to the point where the build plate is flush against the vat. So we'll either want to put in a `G90` to switch to absolute mode followed by `G1 Z0 F300` to quickly move down to Z=0, or put in nothing and expect the user to go to the right level before printing.
 
 M650 is the macro for integrated peeling. The Titan 1 doesn't have this macro, so we'll need to take it out.
 
