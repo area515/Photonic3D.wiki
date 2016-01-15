@@ -48,7 +48,7 @@ Within each of the templates, there are a number of macros and variables you can
 
 Based on this, what do we need for the example lift sequence for our printer? Let's break down each template step by step.
 
-## Header
+### Header
 The default header is the following:
 ```
 G21 ;Set units to be mm
@@ -72,7 +72,7 @@ G91 ;Relative Positioning
 M17 ;Enable motors
 ```
 
-## Z Lift Sequence
+### Z Lift Sequence
 
 The default Z lift sequence template is:
 ```
@@ -99,10 +99,10 @@ G4 S2 ; Dwell to make CWH wait until sequence is done until proceeding, plus 2 s
 
 Make particular note of the `G4 S2` - this is very important. By default movement commands like G0 and G1 are buffered, meaning the firmware will acknowledge the processing of the command before the movement actually occurs. That means that CWH will keep on going and expose the next layer while the motors may still be in the middle of a lift sequence! The `G4` command is blocking, and will not acknowledge the command until all buffered moves are processed, plus the delay specified by the `P` or `S` parameters. This ensures that CWH waits until all of the lift moves are done before proceeding to the next layer.
 
-## Footer
-## Shutter
-## Set Z Lift Speed
-## Set Z Lift Distance
+### Footer
+### Shutter
+### Set Z Lift Speed
+### Set Z Lift Distance
 
 ## Slicing Calculators
 
