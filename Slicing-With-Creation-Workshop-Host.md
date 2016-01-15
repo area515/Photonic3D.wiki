@@ -28,7 +28,7 @@ Let's take a look at what the templates give us and see what we'll need to chang
 
 ## Non-CWS GCode Templates
 
-The Non-CWS GCode Templates are freemarker templates that specify what G-code will be output at various points of the print, with parameters that will be filled in with values during the actual print sequence. Thus, what you put into these fields will mostly be output as-is, but sections inside of `${...}` will be substituted with a named parameter or computation as we'll see in the examples.
+The Non-CWS GCode Templates are freemarker templates that specify what G-code will be output at various points of the print, with macros that will be filled in with values during the actual print sequence. Thus, what you put into these fields will mostly be output as-is, but sections inside of `${...}` will be substituted with a named variable or computation as we'll see in the examples.
 
 The G-code templates are:
 * **Header** - G-code execute once at the beginning of the print
@@ -39,14 +39,14 @@ The G-code templates are:
 * **Set Z Lift Speed** - G-code executed before lifting to set the lift speed
 * **Set Z Lift Distance** - G-code executed before lifting to set the lift distance
 
-Within each of the templates, there are a number of parameters you can use:
+Within each of the templates, there are a number of macros and variables you can use:
 * `${ZLiftDist}` - The amount you need to lift for this layer, based on the output of the **Z Lift Distance** function in Slicing Calculators. This is typically in millimeters.
 * `${ZLiftRate}` - The speed to perform the lift at, based on the output of the **Lift Speed** function in Slicing Calculators. You should be careful of the units that the function outputs. The `M650 S###` command interprets the S (speed) value as speed in mm/second. The `G1 F###` commands interprets the F (feedrate) value as speed in mm/**minute**. Being off by a factor of 60 will alternatively make your prints take a lifetime to complete or tear them apart. Make sure that the **Life Speed* function's output range is correct when fed to the G-code command you are using.
 * `${ZLayerThickness}` - The **Slice Height** specified under **Ink Configuration**
 * `${ZDir}` - 1/-1 for up/down
 * `${(ZLayerThickness * ZDir)}` - A mathematical computation done between two or more variables. You can use more parenthesis and common math operators like +-/* to perform the computation you need.
 
-Based on this, what do we need for the example lift sequence for the Titan 1? Let's break down each template step by step.
+Based on this, what do we need for the example lift sequence for our printer? Let's break down each template step by step.
 
 ## Header
 The default header is the following:
@@ -80,7 +80,7 @@ M651; Do CWH Template Peel Move
 G1 Z${((LayerThickness) * ZDir)}
 ```
 
-For the Titan 1, we're going to need to make some significant changes since we need to make a couple of different moves at different speeds. I need to think carefully here, because if I am printing with a 0.1mm layer height and start at Z=0 with a 10mm lift, I need to end up at Z=0.1, higher than where I started by the amount of the layer height.
+For the Titan 1, we're going to need to make some significant changes since we need to make a couple of different moves at different speeds. I need to think carefully here, because if I am printing with a 0.1mm layer height and start at Z=0 with a 10mm lift, I need to end up at Z=0.1, which is higher than where I started by the amount of the layer height.
 
 I'll start conservative and take the layer height lift first and then do a slow lift and fast drop of the full lift distance:
 ```
@@ -90,14 +90,14 @@ G1 Z-${ZLiftDist} F180 ; lower at fixed 180mm/m speed
 G4 S2 ; Dwell to make CWH wait until sequence is done until proceeding, plus 2 seconds for settling 
 ```
 
-Then, using the math expressions that I'm allowed to use inside the parameters, I can optimize this to the following:
+Then, using the math expressions that I'm allowed to use inside the macros, I can optimize this to the following:
 ```
 G1 Z${ZLiftDist} F${ZLiftRate)} ; lift sequence distance and height
 G1 Z-${(ZLiftDist - LayerThickness)} F180 ; lower, minus layer thickness, at fixed 180mm/m speed
 G4 S2 ; Dwell to make CWH wait until sequence is done until proceeding, plus 2 seconds for settling 
 ```
 
-Make particular note of the `G4 S2` - this is very important. By default movement commands like G0 and G1 are buffered, meaning the firmware will acknowledge the processing of the command before the movement actually occurs. That means that CWH will keep on going and expose the next layer while the motors may still be in the middle of a lift sequence. The `G4` command is unbuffered, and will not acknowledge the command until all buffered moves are processed, plus the delay specified by the `P` or `S` parameters. This ensures that CWH waits until all of the lift moves are done before proceeding to the next layer.
+Make particular note of the `G4 S2` - this is very important. By default movement commands like G0 and G1 are buffered, meaning the firmware will acknowledge the processing of the command before the movement actually occurs. That means that CWH will keep on going and expose the next layer while the motors may still be in the middle of a lift sequence! The `G4` command is blocking, and will not acknowledge the command until all buffered moves are processed, plus the delay specified by the `P` or `S` parameters. This ensures that CWH waits until all of the lift moves are done before proceeding to the next layer.
 
 ## Footer
 ## Shutter
