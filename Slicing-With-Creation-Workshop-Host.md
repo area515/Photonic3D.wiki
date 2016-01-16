@@ -46,6 +46,8 @@ Within each of the templates, there are a number of macros and variables you can
 * `${ZDir}` - 1/-1 for up/down
 * `${(ZLayerThickness * ZDir)}` - A mathematical computation done between two or more variables. You can use more parenthesis and common math operators like +-/* to perform the computation you need.
 
+The **Test** button next to each field will try to evaluate the template and display you an example of the output where all of variables are zero.
+
 Based on this, what do we need for the example lift sequence for our printer? Let's break down each template step by step.
 
 ### Header
@@ -92,7 +94,7 @@ G4 S2 ; Dwell to make CWH wait until sequence is done until proceeding, plus 2 s
 
 Then, using the math expressions that I'm allowed to use inside the macros, I can optimize this to the following:
 ```
-G1 Z${ZLiftDist} F${ZLiftRate)} ; lift sequence distance and height
+G1 Z${ZLiftDist} F${ZLiftRate} ; lift sequence distance and height
 G1 Z-${(ZLiftDist - LayerThickness)} F180 ; lower, minus layer thickness, at fixed 180mm/m speed
 G4 S2 ; Dwell to make CWH wait until sequence is done until proceeding, plus 2 seconds for settling 
 ```
@@ -133,8 +135,19 @@ M650 D${ZLiftDist} S${ZLiftRate}
 
 which is the same as the Set Z Lift Speed template. For the same reason as above, I will also make this blank for my example.
 
-
 ## Slicing Calculators
+
+Now comes the math. If we had build plates with extremely powerful adhesion, vats with zero adhesion, and resin that cured totally hard with just a little light exposure yet no light bleed or overcure, we could use easy static values for all of these. Unfortunately, we live in a physically and chemically imperfect world and need a variety of variable factors relating to layer thickeness, layer height, and slice surface area in order to get a decent print out. A discussion of all of these factors is beyond the scope of this document, so as I proceed through each calculator, I will simply state the features that my example printer needs (which you will need to figure out on your own for your printer) and then describe the process of creating a function that has the necessary numerical properties.
+
+First and foremost, how do these functions work? In math class, you might recall that a function takes some parameters as input and then returns a value as an output. Yet in these calculator functions, there are no clear inputs or outputs, just a bunch of JavaScript code. Basically, the input parameters to our functions are all implicit variables, and then the value of the last line of the function is the output value.
+
+The implicit variables that we can use are:
+
+* `$CURSLICE` - layer number of the current slice
+* `$buildAreaMM` - surface area of the current slice
+* `$NumFirstLayers` - value set for **Number Of First Layers** under **Ink Configuration**
+* `$FirstLayerTime` - value set for **Exposure Time For First Layers** under **Ink Configuration**
+* `$LayerTime` - value set for **Exposure Time** under **Ink Configuration**
 
 ## Ink Configuration
 
