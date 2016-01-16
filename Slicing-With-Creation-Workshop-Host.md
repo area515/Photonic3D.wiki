@@ -100,9 +100,39 @@ G4 S2 ; Dwell to make CWH wait until sequence is done until proceeding, plus 2 s
 Make particular note of the `G4 S2` - this is very important. By default movement commands like G0 and G1 are buffered, meaning the firmware will acknowledge the processing of the command before the movement actually occurs. That means that CWH will keep on going and expose the next layer while the motors may still be in the middle of a lift sequence! The `G4` command is blocking, and will not acknowledge the command until all buffered moves are processed, plus the delay specified by the `P` or `S` parameters. This ensures that CWH waits until all of the lift moves are done before proceeding to the next layer.
 
 ### Footer
+The default footer template is:
+```
+M18 ;Disable Motors
+```
+
+There's no reason to change this, no special end-of-print activity is necessary for most printers.
+
 ### Shutter
+
+This is blank by default. If you printer has a shutter, then you'll need to add the commands to control the shutter. In some cases this might be an `M280` command if the shutter is servo based, or your shutter may be connected to one of the axis stepper controls.
+
 ### Set Z Lift Speed
+
+The default Set Z Lift Speed template is:
+
+```
+M650 D${ZLiftDist} S${ZLiftRate}
+```
+
+Which sets both the lift speed and distance prior to a lift for M650/651 based printers. It is possible to set speed separate from movement in a `G1` based lift sequence by doing a `G1 F${ZLiftRate}` here and then omitting the F parameter in the lift sequence.
+
+However in the case of my Titan 1 example, I use different speeds and distances for lift and lower, so I use the F parameter inline. Thus, for my case, I will make this section blank.
+
 ### Set Z Lift Distance
+
+The default Set Z Lift Distance template is:
+
+```
+M650 D${ZLiftDist} S${ZLiftRate}
+```
+
+which is the same as the Set Z Lift Speed template. For the same reason as above, I will also make this blank for my example.
+
 
 ## Slicing Calculators
 
