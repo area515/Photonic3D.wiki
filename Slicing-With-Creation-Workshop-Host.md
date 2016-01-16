@@ -186,7 +186,31 @@ These graphs show the behavior I'm looking for. During the first layers, the lif
 
 In this case, the amount of lift I use is unbounded, but the size of my build area is obviously limited, so that will naturally bound the top end of the scale. In other cases, I may need both a minimum and a maximum and thus need to use a different function. We'll soon see an example of that.
 
+### Lift Speed
 
+The output of this function will be used for the `${ZLiftRate}` macro in the G-code templates. This number is a bit trickier because we really need to understand what we need here. The default value for this function is:
+
+```
+var value = 0.25;
+if ($CURSLICE > $NumFirstLayers) {
+ value = 4.6666666666666705e+000 * Math.pow($buildAreaMM,0) + -7.0000000000000184e-003 * Math.pow($buildAreaMM,1) + 3.3333333333333490e-006 * Math.pow($buildAreaMM,2);
+}
+value
+```
+
+Which is also a degree 2 polynomial. However, it outputs a fairly small value because it is designed to feed `M650` which takes speed as mm/s. Recall that for my example printer, I will be executing lift with `G1`, whose `F` parameter is in mm/min. In my experience, I need lift to be 15mm/min at the initial layers, and then vary between 15mm/min for large surface areas, up to 40mm/min for small surface areas. I don't want these functions to be unbounded, in that I can reach 40mm/min when my surface area is at 100mm<sup>2</sup>, not necessarily at zero. On the other end, I want to slow down to 15mm/m once I reach around 4000mm<sup>2</sup> or so and not go any slower. Ideally, I'd like to be at around 25mm/min at around 2500-3000mm<sup>2</sup>. An S-curve fits this bill, whose mathematical formula is call the generalized logistic function.
+
+The logistic function has a lot of features and going into that mathematical depth is beyond the scope of this article, but you can research it on Wikipedia and Wolfram Mathworld if you are interested. I'm just going to have to skip to the solution of:
+
+```
+var value = 15.0;
+if ($CURSLICE > $NumFirstLayers) {
+ value = 15.0 + 30.0 / (1.0 + Math.pow(2.718,-(2.0 - 0.001*$buildAreaMM)));
+}
+value
+```
+
+The Titan 1 has a big build area and I needed to see the graph out to 10,000mm<sup>2</sup>, so I ended up plotting it in Wolfram Alpha with different parameters before bringing it into CWH. The overall method of arriving at this is akin to doing a logistic regression of my experience. I believe what I'm looking for theoretically is a formula that keeps the force at any moment of separation constant with respect to varying surface area by changing the speed of lift.
 
 ## Ink Configuration
 
