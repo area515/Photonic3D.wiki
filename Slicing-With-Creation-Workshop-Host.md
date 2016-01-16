@@ -149,6 +149,45 @@ The implicit variables that we can use are:
 * `$FirstLayerTime` - value set for **Exposure Time For First Layers** under **Ink Configuration**
 * `$LayerTime` - value set for **Exposure Time** under **Ink Configuration**
 
+We can use any of these variables in the function we set for each function. Let's go through them one by one.
+
+### Z Lift Distance
+
+This is the function that will output the value to `${ZLiftDist}` that we use in GCode templates, and should represent the number of mm of Z lift we need. In my example Titan 1, all of the peeling is provided by lift, and the more surface area we have the more lift we need. Since CWH already provides the surface area, we just need to provide the function. From experience, I know that I want about 8mm lift for the initial layers and then at least 2mm of lift for the part. Also from experience, I know that when when the surface area is about 2880 mm<sup>2</sup> I want 7mm of lift, and probably need more when the surface area is even bigger. Thus, I'll need a two part function that is 9mm for the initial layers, then a linear function that starts at 2 with a slope of 5/2880.
+
+The default function is:
+```
+var value = 9.0;
+if ($CURSLICE > $NumFirstLayers) {
+ value = 3.5555555555555420e+000 * Math.pow($buildAreaMM,0) + 4.3333333333334060e-003 * Math.pow($buildAreaMM,1) + 1.1111111111110492e-006 * Math.pow($buildAreaMM,2);
+}
+value
+```
+
+Which provides a framework for this by setting a value for the first layers, and then a degree 2 polynomial function. I don't really need the square term but do need some different coefficients and a different initial value, so I'll use:
+
+```
+var value = 8.0;
+if ($CURSLICE > $NumFirstLayers) {
+ value = 2.0 + (5.0/2880) * Math.pow($buildAreaMM,1);
+}
+value
+```
+
+That `value` at the end is important, since the evaluated value of the last line is the return value of the function.
+
+If you click the **Test** button, the UI will graph the function to visualize its output:
+
+![image](https://cloud.githubusercontent.com/assets/2078819/12371157/c87867f8-bbde-11e5-88a7-6bac6f8ea100.png)
+
+The X axis of the graph is the value of `$buildAreaMM` going from 0 to 1875. The Y axis is the amount of resulting lift. There are two lines, the darker line represents the output when `$CURSLICE` == `$NumFirstLayers` and the lighter line is the output when `$CURSLICE` == `$NumFirstLayers` + 1 so that we can see the behavior when we're in the first layers and when we're in the rest of print.
+
+These graphs show the behavior I'm looking for. During the first layers, the lift is a static 8mm. Then during the remainder of the print, we start at a minimum of 2mm lift. 2880mm<sup>2</sup> is off the chart, but since the function is linear, I would expect that half that amount (1440) to be at 4.5mm, which looks about right on the chart.
+
+In this case, the amount of lift I use is unbounded, but the size of my build area is obviously limited, so that will naturally bound the top end of the scale. In other cases, I may need both a minimum and a maximum and thus need to use a different function. We'll soon see an example of that.
+
+
+
 ## Ink Configuration
 
 # Prepare the STL
