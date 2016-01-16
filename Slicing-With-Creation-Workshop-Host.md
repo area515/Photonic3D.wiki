@@ -210,7 +210,13 @@ if ($CURSLICE > $NumFirstLayers) {
 value
 ```
 
-The Titan 1 has a big build area and I needed to see the graph out to 10,000mm<sup>2</sup>, so I ended up plotting it in Wolfram Alpha with different parameters before bringing it into CWH. The overall method of arriving at this is akin to doing a logistic regression of my experience. I believe what I'm looking for theoretically is a formula that keeps the force at any moment of separation constant with respect to varying surface area by changing the speed of lift.
+The **Test** button shows this curve from 0 to 1875 mm<sup>2</sup>:
+![image](https://cloud.githubusercontent.com/assets/2078819/12371392/d920c462-bbe6-11e5-9a3c-5321cabe9512.png)
+
+Wolfram Alpha graphs this function to a larger range like:
+![image](https://cloud.githubusercontent.com/assets/2078819/12371394/02e673f0-bbe7-11e5-87c1-f5e77d8d0fa9.png)
+
+The Titan 1 has a big build area and I needed to see the graph out to 10,000mm<sup>2</sup>, so I needed to plot it in Wolfram Alpha with different parameters before bringing it into CWH. The overall method of arriving at this is akin to doing a logistic regression of my experience. I believe what I'm looking for theoretically is a formula that keeps the force at any moment of separation constant with respect to varying surface area by changing the speed of lift.
 
 ## Ink Configuration
 
