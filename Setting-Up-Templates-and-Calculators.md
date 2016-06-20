@@ -1,4 +1,4 @@
-Creation Workshop Host can take STL files and print them directly, without needing to process them in advance with Creation Workshop or some other slicing tool.
+Photonic3D can take STL files and print them directly, without needing to process them in advance with Creation Workshop or some other slicing tool.
 
 To do so requires some setup, and this page describes that process.
 
